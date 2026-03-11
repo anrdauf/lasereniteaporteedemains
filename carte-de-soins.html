@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carte de soins | La Sérénité à portée de mains</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'din-next-w01-light';
+  font-style: normal;
+  font-weight: 400;
+  src: url('https://static.parastorage.com/fonts/v2/eca8b0cd-45d8-43cf-aee7-ca462bc5497c/v1/din-next-w01-light.woff2') format('woff2');
+}
+:root {
+  --bg-primary:   rgb(236,230,223);
+  --bg-secondary: rgb(235,228,219);
+  --teal:         rgb(73,129,124);
+  --dark-teal:    rgb(30,72,68);
+  --line:         rgb(234,223,210);
+  --text-dark:    rgb(64,57,42);
+  --text-medium:  rgb(100,100,100);
+  --font-main:    'din-next-w01-light', sans-serif;
+  --font-serif:   'Gloock', gloock, serif;
+  --font-sans:    'Nunito Sans', nunito-sans, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-main); font-size: 15px; line-height: 1.4em; background-color: var(--bg-primary); color: var(--text-dark); }
+a { text-decoration: none; color: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+/* ─── HEADER ────────────────────────────────────────────────────────────── */
+.site-header { background: var(--bg-primary); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 1000; }
+.header-inner { max-width: 1440px; margin: 0 auto; padding: 12px 40px; display: flex; align-items: center; position: relative; min-height: 120px; }
+.header-logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.header-logo img.logo-icon { width: 38px; height: 38px; object-fit: contain; }
+.header-logo img.logo-text { width: 130px; height: auto; }
+.header-nav { display: flex; align-items: center; gap: 28px; }
+.header-nav-right { margin-left: auto; display: flex; align-items: center; }
+.header-nav a { font-family: var(--font-main); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dark-teal); transition: color 0.2s; }
+.header-nav a:hover, .header-nav a.nav-active { color: var(--teal); }
+.btn-rdv-nav { padding: 9px 18px; border: 1px solid var(--teal); color: var(--teal) !important; font-size: 11px !important; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; transition: background 0.2s, color 0.2s !important; }
+.btn-rdv-nav:hover { background: var(--teal); color: var(--bg-primary) !important; }
+
+/* ─── PAGE TITLE ────────────────────────────────────────────────────────── */
+.page-title-section { text-align: center; padding: 56px 40px 40px; background: var(--bg-primary); }
+.page-title { font-family: var(--font-sans); font-size: 16px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--dark-teal); }
+
+/* ─── SERVICES: 2 per row, narrow image + text ──────────────────────────── */
+.services-outer { max-width: 1280px; margin: 0 auto; padding: 0 0 80px; }
+
+/* Outer row: 2 services side by side */
+.service-pair-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Each service: narrow portrait image + text */
+.svc {
+  display: grid;
+  grid-template-columns: 176px 1fr;
+  min-height: 420px;
+}
+.svc.reverse {
+  grid-template-columns: 1fr 176px;
+}
+
+.svc-photo { overflow: hidden; }
+.svc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.svc-body {
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-left: 1px solid var(--line);
+}
+.svc.reverse .svc-body {
+  border-left: none;
+  border-right: 1px solid var(--line);
+  order: -1;
+}
+/* Vertical separator between the two services */
+.service-pair-row .svc:first-child { border-right: 1px solid var(--line); }
+
+.svc-badge { font-family: var(--font-sans); font-size: 10px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--teal); }
+.svc-title { font-family: var(--font-serif); font-size: 20px; font-weight: 400; color: var(--dark-teal); line-height: 1.15em; }
+.svc-desc { font-family: var(--font-main); font-size: 12px; line-height: 1.65em; color: var(--text-dark); flex: 1; }
+.svc-desc-italic { font-family: var(--font-main); font-size: 11px; line-height: 1.55em; color: var(--text-medium); font-style: italic; }
+.svc-pricing { margin-top: 4px; }
+.svc-price-line { font-family: var(--font-main); font-size: 12px; color: var(--dark-teal); line-height: 2.1em; display: flex; justify-content: space-between; gap: 8px; }
+.svc-price-line span:last-child { font-family: var(--font-sans); font-weight: 700; color: var(--teal); white-space: nowrap; }
+
+/* ─── GIFT + PROMO ──────────────────────────────────────────────────────── */
+.bottom-sections { display: grid; grid-template-columns: 1fr 1fr; }
+.gift-section { background: rgb(220,214,208); padding: 44px 40px; display: flex; align-items: center; gap: 28px; }
+.gift-image img { width: 90px; flex-shrink: 0; }
+.gift-title { font-family: var(--font-serif); font-size: 26px; font-weight: 400; color: var(--dark-teal); line-height: 1.1em; margin-bottom: 8px; }
+.gift-sub { font-family: var(--font-main); font-size: 12px; color: var(--text-medium); line-height: 1.6em; margin-bottom: 14px; }
+.btn-outline-dark { display: inline-block; padding: 8px 20px; border: 1px solid var(--dark-teal); color: var(--dark-teal); font-family: var(--font-main); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; transition: background 0.2s, color 0.2s; }
+.btn-outline-dark:hover { background: var(--dark-teal); color: var(--bg-primary); }
+.promo-section { background: rgb(198,186,216); padding: 44px 40px; display: flex; align-items: center; gap: 24px; }
+.promo-image img { width: 150px; flex-shrink: 0; }
+.promo-badge { font-family: var(--font-sans); font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(80,60,120); margin-bottom: 6px; }
+.promo-title { font-family: var(--font-serif); font-size: 20px; font-weight: 400; color: var(--dark-teal); margin-bottom: 6px; line-height: 1.25em; }
+.promo-desc { font-family: var(--font-main); font-size: 12px; color: var(--text-dark); margin-bottom: 10px; }
+.promo-cta { font-family: var(--font-sans); font-size: 36px; font-weight: 700; color: var(--dark-teal); }
+
+/* ─── INFOS + FOOTER ────────────────────────────────────────────────────── */
+.infos-section { background: var(--bg-secondary); padding: 64px 40px; }
+.infos-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.infos-heading { font-family: var(--font-serif); font-size: 26px; font-weight: 400; color: var(--dark-teal); margin-bottom: 12px; }
+.infos-brand { font-family: var(--font-main); font-size: 17px; color: var(--teal); letter-spacing: 0.04em; }
+.contact-block { color: var(--dark-teal); }
+.contact-label { font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dark-teal); margin-bottom: 12px; }
+.contact-item { font-family: var(--font-main); font-size: 14px; color: var(--dark-teal); margin-bottom: 6px; line-height: 1.5em; }
+.contact-item a { color: var(--teal); }
+.contact-item a:hover { text-decoration: underline; }
+.address-block { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.site-footer { background: var(--bg-primary); border-top: 1px solid var(--line); padding: 20px 40px; text-align: center; }
+.site-footer p { font-family: var(--font-main); font-size: 11px; color: var(--text-medium); letter-spacing: 0.06em; }
+.site-footer a { color: var(--text-medium); text-decoration: underline; margin: 0 10px; }
+.site-footer a:hover { color: var(--dark-teal); }
+
+@media (max-width: 960px) {
+  .header-nav, .header-nav-right { display: none; }
+  .service-pair-row { grid-template-columns: 1fr; }
+  .svc { grid-template-columns: 130px 1fr; min-height: 300px; }
+  .svc.reverse { grid-template-columns: 1fr 130px; }
+  .bottom-sections { grid-template-columns: 1fr; }
+  .infos-inner { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 600px) {
+  .svc, .svc.reverse { grid-template-columns: 1fr; }
+  .svc-photo img { height: 200px; }
+  .svc.reverse .svc-body { order: 0; border-right: none; border-left: 1px solid var(--line); }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo">
+      <img class="logo-icon"
+        src="https://static.wixstatic.com/media/800c26_edf6718b9e1a41d0bfd4082b14144e11~mv2.png/v1/crop/x_0,y_11,w_1304,h_1300/fill/w_89,h_89,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Ic%C3%B4ne%20logo%20couleur_edited.png"
+        alt="Logo La sérénité à portée de mains">
+      <img class="logo-text"
+        src="https://static.wixstatic.com/media/800c26_ef5a1b116f944d379ee06c3f71e80770~mv2.png/v1/fill/w_254,h_139,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Logo%20couleur_edited.png"
+        alt="La Sérénité à portée de mains">
+    </a>
+    <nav class="header-nav">
+      <a href="index.html">ACCUEIL</a>
+      <a href="carte-de-soins.html" class="nav-active">CARTE DE SOINS</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+    <div class="header-nav-right">
+      <a href="prendre-rendez-vous.html" class="btn-rdv-nav">PRENDRE RENDEZ-VOUS</a>
+    </div>
+  </div>
+</header>
+
+<div class="page-title-section">
+  <h1 class="page-title">CARTE DES SOINS</h1>
+</div>
+
+<div class="services-outer">
+
+  <!-- Row 1: Périnatal | Atelier Bébé -->
+  <div class="service-pair-row">
+    <div class="svc">
+      <div class="svc-photo">
+        <img src="https://static.wixstatic.com/media/800c26_fab836774dda40d5b1527bdb44acad65~mv2.jpg/v1/crop/x_214,y_0,w_1260,h_3000/fill/w_176,h_419,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/vanessa-7VqCnFPH1XY-unsplash_edited.jpg"
+             alt="Massage périnatal">
+      </div>
+      <div class="svc-body">
+        <div class="svc-badge">MASSAGE</div>
+        <h2 class="svc-title">PÉRINATAL</h2>
+        <p class="svc-desc">Le massage périnatal est un doux cocon de bien-être pour les futures mamans. Conçu pour accompagner chaque étape de la grossesse et après l'accouchement, il apaise les tensions musculaires, améliore la circulation et réduit le stress. Grâce à des techniques délicates et adaptées, ce massage procure une profonde détente.</p>
+        <p class="svc-desc"><em>Un entretien préalable permet de personnaliser le massage selon vos besoins, pour une expérience réconfortante et sereine.</em></p>
+        <div class="svc-pricing">
+          <div class="svc-price-line"><span>60 MINUTES</span><span>60 €</span></div>
+          <div class="svc-price-line"><span>Forfait 3 massages</span><span>165 €</span></div>
+          <div class="svc-price-line"><span>1 massage + 1 atelier bébé</span><span>75 €</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="svc reverse">
+      <div class="svc-body">
+        <div class="svc-badge">ATELIER</div>
+        <h2 class="svc-title">MASSAGE BÉBÉ</h2>
+        <p class="svc-desc">Les ateliers de massage pour bébé offrent une occasion précieuse de renforcer les liens d'attachement et de confiance entre les parents et leur enfant.</p>
+        <p class="svc-desc">Inspirés par des traditions telles que l'Ayurvéda, le massage africain et suédois, la réflexologie plantaire, ces massages apaisent les maux de ventre, favorisent le développement moteur et la prise de conscience corporelle.</p>
+        <p class="svc-desc">Les ateliers, disponibles à domicile ou dans mon espace, incluent des séances pratiques et des échanges pour répondre à vos questions.</p>
+        <div class="svc-pricing">
+          <div class="svc-price-line"><span>Individuel</span><span>25 €</span></div>
+          <div class="svc-price-line"><span>Groupe (par enfant)</span><span>20 €</span></div>
+          <div class="svc-price-line"><span>1 massage + 1 atelier bébé</span><span>75 €</span></div>
+        </div>
+      </div>
+      <div class="svc-photo">
+        <img src="https://static.wixstatic.com/media/800c26_6f04219b7ce045c396984e7794f462d8~mv2.jpg/v1/fill/w_176,h_419,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/800c26_6f04219b7ce045c396984e7794f462d8~mv2.jpg"
+             alt="Ateliers massages bébé">
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: Huiles chaudes | Bol Kansu -->
+  <div class="service-pair-row">
+    <div class="svc">
+      <div class="svc-photo">
+        <img src="https://static.wixstatic.com/media/800c26_732b1a0f49394dd688462a630ebb72ed~mv2.jpg/v1/crop/x_370,y_0,w_1380,h_3290/fill/w_176,h_419,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/800c26_732b1a0f49394dd688462a630ebb72ed~mv2.jpg"
+             alt="Massage aux huiles chaudes">
+      </div>
+      <div class="svc-body">
+        <div class="svc-badge">MASSAGE</div>
+        <h2 class="svc-title">AUX HUILES CHAUDES</h2>
+        <p class="svc-desc">Le massage du corps aux huiles chaudes est un mélange de plusieurs variétés de massage : l'ayurvéda pour son enveloppement, le thaï pour ses étirements et légères pressions, le japonais pour ses points de digitopression.</p>
+        <p class="svc-desc">Il permet un bien-être total : la détente et la relaxation, l'élimination des points de tension, la fluidification de la circulation sanguine.</p>
+        <p class="svc-desc-italic">Ne remplace pas un traitement médical. Contre-indiqué en cas de lésions cutanées inflammatoires, d'opération récente, de tumeur ou de chimiothérapie sans avis médical, ainsi que pendant le premier trimestre de grossesse.</p>
+        <div class="svc-pricing">
+          <div class="svc-price-line"><span>Corps entier — 60 MIN</span><span>60 €</span></div>
+          <div class="svc-price-line"><span>Dos seul — 30 MIN</span><span>30 €</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="svc reverse">
+      <div class="svc-body">
+        <div class="svc-badge">MASSAGE</div>
+        <h2 class="svc-title">DES PIEDS ET DES MAINS AU BOL KANSU</h2>
+        <p class="svc-desc">Ce massage est de tradition indienne, prenant en compte la globalité de la personne et la possibilité de soulager les maux par les zones réflexes qui se situent dans les pieds et les mains.</p>
+        <p class="svc-desc">Il alterne pressions et lissage avec les mains, puis le bol kansu. Ce dernier possède la vertu de réguler la chaleur corporelle, équilibrant ainsi le flux énergétique. Il engendre un profond bien-être et permet d'éliminer les toxines.</p>
+        <p class="svc-desc-italic">Ne remplace pas un traitement médical. Contre-indiqué en cas de lésions cutanées inflammatoires, d'opération récente, de tumeur ou de chimiothérapie sans avis médical, ainsi que pendant le premier trimestre de grossesse.</p>
+        <div class="svc-pricing">
+          <div class="svc-price-line"><span>60 MINUTES</span><span>60 €</span></div>
+        </div>
+      </div>
+      <div class="svc-photo">
+        <img src="https://static.wixstatic.com/media/800c26_e59c3231e0864a33beed07552e8f04c1~mv2.jpg/v1/crop/x_63,y_0,w_1321,h_3155/fill/w_176,h_419,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/800c26_e59c3231e0864a33beed07552e8f04c1~mv2.jpg"
+             alt="Massage des pieds et des mains au bol kansu">
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 3: Thaï pieds | Thaï assis dos -->
+  <div class="service-pair-row">
+    <div class="svc">
+      <div class="svc-photo">
+        <img src="https://static.wixstatic.com/media/800c26_e4fea2f32e3849d180ff800d9a17171c~mv2.jpg/v1/crop/x_371,y_0,w_1389,h_3317/fill/w_176,h_419,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/800c26_e4fea2f32e3849d180ff800d9a17171c~mv2.jpg"
+             alt="Massage thaï des pieds et demi-jambes">
+      </div>
+      <div class="svc-body">
+        <div class="svc-badge">MASSAGE</div>
+        <h2 class="svc-title">THAÏ DES PIEDS ET DEMI-JAMBES</h2>
+        <p class="svc-desc">Le massage thaï des pieds est issu de la pratique traditionnelle du temple Wat Po, à Bangkok. Il s'effectue sur les pieds jusqu'aux genoux.</p>
+        <p class="svc-desc">Il alterne entre pressions, étirements et lissage. Il stimule la circulation sanguine, relance le flux énergétique et engendre un état de lâcher-prise.</p>
+        <p class="svc-desc-italic">Ne remplace pas un traitement médical. Contre-indiqué en cas de lésions cutanées inflammatoires, d'opération récente, de tumeur ou de chimiothérapie sans avis médical, ainsi que pendant le premier trimestre de grossesse.</p>
+        <div class="svc-pricing">
+          <div class="svc-price-line"><span>60 MINUTES</span><span>60 €</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="svc reverse">
+      <div class="svc-body">
+        <div class="svc-badge">MASSAGE</div>
+        <h2 class="svc-title">THAÏ ASSIS DU DOS</h2>
+        <p class="svc-desc">Le massage Thaï assis du dos, inspiré du massage traditionnel thaïlandais, se pratique sur une chaise, en gardant vos vêtements.</p>
+        <p class="svc-desc">Il combine pressions apaisantes avec les pouces, mains et avant-bras, étirements relaxants, lissages délicats, assouplissements et percussions énergisantes. Il est idéal pour relâcher les tensions physiques et mentales liées au stress.</p>
+        <p class="svc-desc-italic">Ne remplace pas un traitement médical. Contre-indiqué en cas de lésions cutanées inflammatoires, d'opération récente, de tumeur ou de chimiothérapie sans avis médical, ainsi que pendant la grossesse.</p>
+        <div class="svc-pricing">
+          <div class="svc-price-line"><span>30 MINUTES</span><span>30 €</span></div>
+        </div>
+      </div>
+      <div class="svc-photo">
+        <img src="https://static.wixstatic.com/media/800c26_87f9d5c7bf7646afaa93ae27ead42d4a~mv2.jpg/v1/fill/w_176,h_419,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/800c26_87f9d5c7bf7646afaa93ae27ead42d4a~mv2.jpg"
+             alt="Massage Thaï assis du dos">
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 4: Japan Head | Bols Tibétains -->
+  <div class="service-pair-row">
+    <div class="svc">
+      <div class="svc-photo">
+        <img src="https://static.wixstatic.com/media/800c26_b1ac3b93061b4ab69dd1ee10138b1da3~mv2.jpg/v1/fill/w_176,h_419,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/800c26_b1ac3b93061b4ab69dd1ee10138b1da3~mv2.jpg"
+             alt="Massage japan head">
+      </div>
+      <div class="svc-body">
+        <div class="svc-badge">MASSAGE</div>
+        <h2 class="svc-title">JAPAN HEAD</h2>
+        <p class="svc-desc">Le massage Japan Head se concentre sur la tête, les épaules et les trapèzes, et s'inspire de la pratique traditionnelle japonaise du Shiatsu.</p>
+        <p class="svc-desc">Il allie étirements, digitopression (acupression avec les doigts) et lissage. Ce massage aide à détendre les tensions souvent accumulées dans la nuque, favorise la libre circulation de l'énergie pour un équilibrage harmonieux du corps, et procure un profond bien-être.</p>
+        <p class="svc-desc-italic">Ne remplace pas un traitement médical. Contre-indiqué en cas de lésions cutanées inflammatoires, d'opération récente, de tumeur ou de chimiothérapie sans avis médical, ainsi que pendant la grossesse.</p>
+        <div class="svc-pricing">
+          <div class="svc-price-line"><span>30 MINUTES</span><span>30 €</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="svc reverse">
+      <div class="svc-body">
+        <div class="svc-badge">MASSAGE</div>
+        <h2 class="svc-title">SONORE AUX SONS DES BOLS TIBÉTAINS</h2>
+        <p class="svc-desc">Le massage sonore aux bols chantants est une pratique vibratoire qui utilise les sons et les vibrations des bols tibétains. Ces vibrations, en résonance avec les 65% d'eau du corps, induisent une détente musculaire, stimulent la circulation sanguine et lymphatique, et éliminent les toxines.</p>
+        <p class="svc-desc">Les ondes alpha générées facilitent un profond lâcher-prise, similaire à l'état méditatif, et rééquilibrent les chakras.</p>
+        <p class="svc-desc-italic">Un entretien préalable est nécessaire pour adapter le massage, surtout en cas de pacemaker, grossesse, tumeurs ou troubles de la personnalité, nécessitant un avis médical.</p>
+        <div class="svc-pricing">
+          <div class="svc-price-line"><span>60 MINUTES</span><span>60 €</span></div>
+        </div>
+      </div>
+      <div class="svc-photo">
+        <img src="https://static.wixstatic.com/media/800c26_6a54b73970fd4626b5d2cc36494c6a65~mv2.jpg/v1/fill/w_176,h_419,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/800c26_6a54b73970fd4626b5d2cc36494c6a65~mv2.jpg"
+             alt="Bols tibétains">
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════ GIFT + PROMO ══════════════════════════════════════════════════════ -->
+<div class="bottom-sections">
+  <div class="gift-section">
+    <div class="gift-image">
+      <img src="https://static.wixstatic.com/media/800c26_93e7d864ca354682a1b76d1e455603d4~mv2.png/v1/fill/w_109,h_109,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/800c26_93e7d864ca354682a1b76d1e455603d4~mv2.png"
+           alt="Carte cadeau">
+    </div>
+    <div>
+      <h2 class="gift-title">CARTE<br>CADEAU</h2>
+      <p class="gift-sub">Tous les massages peuvent être offerts sous forme de carte cadeau. Contactez-moi pour les modalités.</p>
+      <a href="contact.html" class="btn-outline-dark">ME CONTACTER</a>
+    </div>
+  </div>
+  <div class="promo-section">
+    <div class="promo-image">
+      <img src="https://static.wixstatic.com/media/800c26_fa8f6c59edc545408ad49570c62cc85b~mv2.png/v1/fill/w_534,h_200,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/800c26_fa8f6c59edc545408ad49570c62cc85b~mv2.png"
+           alt="Offre spéciale saint Valentin">
+    </div>
+    <div>
+      <div class="promo-badge">SAINT-VALENTIN · Offre</div>
+      <h2 class="promo-title">Offre valable sur le massage de votre choix.</h2>
+      <p class="promo-desc">Cliquez pour prendre rendez-vous.</p>
+      <div class="promo-cta">- 10 %</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ INFOS PRATIQUES ═══════════════════════════════════════════════════ -->
+<section class="infos-section">
+  <div class="infos-inner">
+    <div>
+      <h2 class="infos-heading">Infos pratiques</h2>
+      <p class="infos-brand">La Sérénité à portée de mains</p>
+    </div>
+    <div class="contact-block">
+      <div class="contact-label">CONTACT</div>
+      <p class="contact-item"><a href="tel:0682266161">06.82.26.61.61</a></p>
+      <p class="contact-item"><a href="mailto:catherine.bepn56@gmail.com">catherine.bepn56@gmail.com</a></p>
+      <p class="contact-item"><a href="contact.html">Via le formulaire de contact</a></p>
+      <div class="address-block">
+        <div class="contact-label">ADRESSE</div>
+        <p class="contact-item">2 impasse Elodie La Villette<br>village Kerlého<br>56520 GUIDEL</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>
+    <a href="mentions-legales.html">Mentions légales</a>
+    <a href="politique-confidentialite.html">Politique de confidentialité</a>
+  </p>
+</footer>
+
+</body>
+</html>

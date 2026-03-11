@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentions légales | La Sérénité à portée de mains</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'din-next-w01-light';
+  font-style: normal;
+  font-weight: 400;
+  src: url('https://static.parastorage.com/fonts/v2/eca8b0cd-45d8-43cf-aee7-ca462bc5497c/v1/din-next-w01-light.woff2') format('woff2');
+}
+:root {
+  --bg-primary:   rgb(236,230,223);
+  --bg-secondary: rgb(235,228,219);
+  --teal:         rgb(73,129,124);
+  --dark-teal:    rgb(30,72,68);
+  --line:         rgb(234,223,210);
+  --text-dark:    rgb(64,57,42);
+  --text-medium:  rgb(100,100,100);
+  --font-main:    'din-next-w01-light', sans-serif;
+  --font-serif:   'Gloock', gloock, serif;
+  --font-sans:    'Nunito Sans', nunito-sans, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-main); font-size: 15px; line-height: 1.4em; background-color: var(--bg-primary); color: var(--text-dark); }
+a { text-decoration: none; color: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+.site-header { background: var(--bg-primary); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 1000; }
+.header-inner { max-width: 1440px; margin: 0 auto; padding: 12px 40px; display: flex; align-items: center; position: relative; min-height: 120px; }
+.header-logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.header-logo img.logo-icon { width: 38px; height: 38px; object-fit: contain; }
+.header-logo img.logo-text { width: 130px; height: auto; }
+.header-nav { display: flex; align-items: center; gap: 28px; }
+.header-nav-right { margin-left: auto; display: flex; align-items: center; }
+.header-nav a { font-family: var(--font-main); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dark-teal); transition: color 0.2s; }
+.header-nav a:hover { color: var(--teal); }
+.btn-rdv-nav { padding: 9px 18px; border: 1px solid var(--teal); color: var(--teal) !important; font-size: 11px !important; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+
+/* ─── LEGAL CONTENT ─────────────────────────────────────────────────────── */
+.legal-page { max-width: 860px; margin: 0 auto; padding: 64px 40px 80px; }
+.legal-page-title {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--dark-teal);
+  margin-bottom: 48px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.legal-section { margin-bottom: 36px; }
+.legal-section h2 {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 14px;
+}
+.legal-section p,
+.legal-section ul {
+  font-family: var(--font-main);
+  font-size: 14px;
+  line-height: 1.75em;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+.legal-section a { color: var(--teal); }
+.legal-section a:hover { text-decoration: underline; }
+
+.site-footer { background: var(--bg-primary); border-top: 1px solid var(--line); padding: 20px 40px; text-align: center; }
+.site-footer p { font-family: var(--font-main); font-size: 11px; color: var(--text-medium); letter-spacing: 0.06em; }
+.site-footer a { color: var(--text-medium); text-decoration: underline; margin: 0 10px; }
+.site-footer a:hover { color: var(--dark-teal); }
+
+@media (max-width: 960px) {
+  .header-nav, .header-nav-right { display: none; }
+  .legal-page { padding: 40px 24px 60px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo">
+      <img class="logo-icon"
+        src="https://static.wixstatic.com/media/800c26_edf6718b9e1a41d0bfd4082b14144e11~mv2.png/v1/crop/x_0,y_11,w_1304,h_1300/fill/w_89,h_89,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Ic%C3%B4ne%20logo%20couleur_edited.png"
+        alt="Logo La sérénité à portée de mains">
+      <img class="logo-text"
+        src="https://static.wixstatic.com/media/800c26_ef5a1b116f944d379ee06c3f71e80770~mv2.png/v1/fill/w_254,h_139,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Logo%20couleur_edited.png"
+        alt="La Sérénité à portée de mains">
+    </a>
+    <nav class="header-nav">
+      <a href="index.html">ACCUEIL</a>
+      <a href="carte-de-soins.html">CARTE DE SOINS</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+    <div class="header-nav-right">
+      <a href="prendre-rendez-vous.html" class="btn-rdv-nav">PRENDRE RENDEZ-VOUS</a>
+    </div>
+  </div>
+</header>
+
+<div class="legal-page">
+  <h1 class="legal-page-title">Mentions légales</h1>
+
+  <div class="legal-section">
+    <h2>Éditeur du site</h2>
+    <p>La Sérénité à portée de mains<br>
+    Praticienne en massage bien-être<br>
+    2 impasse Elodie La Villette, village Kerlého<br>
+    56520 GUIDEL<br>
+    Téléphone : <a href="tel:0682266161">06 82 26 61 61</a><br>
+    E-mail : <a href="mailto:catherine.bepn56@gmail.com">catherine.bepn56@gmail.com</a></p>
+  </div>
+
+  <div class="legal-section">
+    <h2>Responsable de la publication</h2>
+    <p>Catherine Fossey</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>Hébergement</h2>
+    <p>Ce site est hébergé par Wix.com Ltd.<br>
+    40 Namal Tel Aviv St., Tel Aviv 6350671, Israël<br>
+    <a href="https://www.wix.com" target="_blank" rel="noopener">www.wix.com</a></p>
+  </div>
+
+  <div class="legal-section">
+    <h2>Activité professionnelle</h2>
+    <p>Les massages proposés sur ce site sont des massages bien-être à visée de relaxation et de détente. Ils ne sont en aucune façon à visée thérapeutique, diagnostique ou médicale, et ne se substituent pas à un traitement médical.</p>
+    <p>L'activité de praticienne en massage bien-être est exercée en tant qu'auto-entrepreneur.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>Propriété intellectuelle</h2>
+    <p>L'ensemble des contenus présents sur ce site (textes, photographies, logos, images) sont la propriété exclusive de Catherine Fossey / La Sérénité à portée de mains, sauf mention contraire.</p>
+    <p>Toute reproduction, représentation, modification, publication ou adaptation de tout ou partie des éléments du site, quel que soit le moyen ou le procédé utilisé, est interdite sans autorisation écrite préalable de Catherine Fossey.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>Données personnelles</h2>
+    <p>Les informations recueillies via les formulaires de contact sont uniquement destinées à répondre à vos demandes de renseignements ou de rendez-vous. Elles ne sont ni cédées, ni vendues à des tiers.</p>
+    <p>Conformément à la loi Informatique et Libertés du 6 janvier 1978 et au Règlement Général sur la Protection des Données (RGPD), vous disposez d'un droit d'accès, de rectification et de suppression des données vous concernant. Pour exercer ce droit, contactez-nous à : <a href="mailto:catherine.bepn56@gmail.com">catherine.bepn56@gmail.com</a></p>
+  </div>
+
+  <div class="legal-section">
+    <h2>Cookies</h2>
+    <p>Ce site peut utiliser des cookies techniques nécessaires à son bon fonctionnement. Aucun cookie de tracking ou publicitaire n'est utilisé sans votre consentement.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>Limitation de responsabilité</h2>
+    <p>Les informations contenues sur ce site sont données à titre indicatif et général. La Sérénité à portée de mains ne pourra être tenue responsable des dommages directs ou indirects résultant de l'accès au site.</p>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p>
+    <a href="mentions-legales.html">Mentions légales</a>
+    <a href="politique-confidentialite.html">Politique de confidentialité</a>
+  </p>
+</footer>
+
+</body>
+</html>

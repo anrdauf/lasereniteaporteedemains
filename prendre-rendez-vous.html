@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prendre rendez-vous | La Sérénité à portée de mains</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'din-next-w01-light';
+  font-style: normal;
+  font-weight: 400;
+  src: url('https://static.parastorage.com/fonts/v2/eca8b0cd-45d8-43cf-aee7-ca462bc5497c/v1/din-next-w01-light.woff2') format('woff2');
+}
+:root {
+  --bg-primary:   rgb(236,230,223);
+  --bg-secondary: rgb(235,228,219);
+  --teal:         rgb(73,129,124);
+  --dark-teal:    rgb(30,72,68);
+  --line:         rgb(234,223,210);
+  --text-dark:    rgb(64,57,42);
+  --text-medium:  rgb(100,100,100);
+  --font-main:    'din-next-w01-light', sans-serif;
+  --font-serif:   'Gloock', gloock, serif;
+  --font-sans:    'Nunito Sans', nunito-sans, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-main); font-size: 15px; line-height: 1.4em; background-color: var(--bg-primary); color: var(--text-dark); }
+a { text-decoration: none; color: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+/* ─── HEADER ────────────────────────────────────────────────────────────── */
+.site-header { background: var(--bg-primary); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 1000; }
+.header-inner { max-width: 1440px; margin: 0 auto; padding: 12px 40px; display: flex; align-items: center; position: relative; min-height: 120px; }
+.header-logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.header-logo img.logo-icon { width: 38px; height: 38px; object-fit: contain; }
+.header-logo img.logo-text { width: 130px; height: auto; }
+.header-nav { display: flex; align-items: center; gap: 28px; }
+.header-nav-right { margin-left: auto; display: flex; align-items: center; }
+.header-nav a { font-family: var(--font-main); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dark-teal); transition: color 0.2s; }
+.header-nav a:hover, .header-nav a.nav-active { color: var(--teal); }
+.btn-rdv-nav { padding: 9px 18px; border: 1px solid var(--teal); color: var(--teal) !important; font-size: 11px !important; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; transition: background 0.2s, color 0.2s !important; background: var(--teal); color: var(--bg-primary) !important; }
+
+/* ─── RDV LAYOUT ────────────────────────────────────────────────────────── */
+.rdv-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.rdv-image img { width: 100%; height: 580px; object-fit: cover; }
+
+.rdv-form-side {}
+.rdv-page-title {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 16px;
+}
+.rdv-page-heading {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--dark-teal);
+  margin-bottom: 20px;
+  line-height: 1.15em;
+}
+.rdv-page-desc {
+  font-family: var(--font-main);
+  font-size: 14px;
+  line-height: 1.65em;
+  color: var(--text-dark);
+  margin-bottom: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-direct { display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px; }
+.contact-direct-item { display: flex; align-items: center; gap: 12px; font-family: var(--font-main); font-size: 15px; color: var(--dark-teal); }
+.contact-direct-item img { width: 20px; height: 20px; flex-shrink: 0; }
+.contact-direct-item a { color: var(--teal); }
+.contact-direct-item a:hover { text-decoration: underline; }
+
+.form-section-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dark-teal);
+  margin-bottom: 18px;
+  display: block;
+}
+
+.contact-form { display: flex; flex-direction: column; gap: 14px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field label { font-family: var(--font-main); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-medium); }
+.form-field input,
+.form-field textarea,
+.form-field select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--bg-primary);
+  font-family: var(--font-main);
+  font-size: 14px;
+  color: var(--text-dark);
+  outline: none;
+  transition: border-color 0.2s;
+  resize: none;
+  -webkit-appearance: none;
+}
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus { border-color: var(--teal); }
+.form-field textarea { min-height: 100px; }
+.form-submit {
+  width: 100%;
+  padding: 14px;
+  background: var(--teal);
+  color: var(--bg-primary);
+  font-family: var(--font-main);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background 0.25s;
+  margin-top: 6px;
+}
+.form-submit:hover { background: var(--dark-teal); }
+
+/* ─── INFOS + FOOTER ────────────────────────────────────────────────────── */
+.infos-section { background: var(--bg-secondary); padding: 64px 40px; }
+.infos-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.infos-heading { font-family: var(--font-serif); font-size: 26px; font-weight: 400; color: var(--dark-teal); margin-bottom: 12px; }
+.infos-brand { font-family: var(--font-main); font-size: 17px; color: var(--teal); letter-spacing: 0.04em; }
+.contact-block { color: var(--dark-teal); }
+.contact-label { font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dark-teal); margin-bottom: 12px; }
+.contact-item { font-family: var(--font-main); font-size: 14px; color: var(--dark-teal); margin-bottom: 6px; line-height: 1.5em; }
+.contact-item a { color: var(--teal); }
+.contact-item a:hover { text-decoration: underline; }
+.address-block { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.site-footer { background: var(--bg-primary); border-top: 1px solid var(--line); padding: 20px 40px; text-align: center; }
+.site-footer p { font-family: var(--font-main); font-size: 11px; color: var(--text-medium); letter-spacing: 0.06em; }
+.site-footer a { color: var(--text-medium); text-decoration: underline; margin: 0 10px; }
+.site-footer a:hover { color: var(--dark-teal); }
+
+@media (max-width: 960px) {
+  .header-nav, .header-nav-right { display: none; }
+  .rdv-page { grid-template-columns: 1fr; gap: 40px; }
+  .rdv-image { display: none; }
+  .form-row { grid-template-columns: 1fr; }
+  .infos-inner { grid-template-columns: 1fr; gap: 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════ HEADER ════════════════════════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo">
+      <img class="logo-icon"
+        src="https://static.wixstatic.com/media/800c26_edf6718b9e1a41d0bfd4082b14144e11~mv2.png/v1/crop/x_0,y_11,w_1304,h_1300/fill/w_89,h_89,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Ic%C3%B4ne%20logo%20couleur_edited.png"
+        alt="Logo La sérénité à portée de mains">
+      <img class="logo-text"
+        src="https://static.wixstatic.com/media/800c26_ef5a1b116f944d379ee06c3f71e80770~mv2.png/v1/fill/w_254,h_139,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Logo%20couleur_edited.png"
+        alt="La Sérénité à portée de mains">
+    </a>
+    <nav class="header-nav">
+      <a href="index.html">ACCUEIL</a>
+      <a href="carte-de-soins.html">CARTE DE SOINS</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+    <div class="header-nav-right">
+      <a href="prendre-rendez-vous.html" class="btn-rdv-nav">PRENDRE RENDEZ-VOUS</a>
+    </div>
+  </div>
+</header>
+
+<!-- ════ RDV ════════════════════════════════════════════════════════════════ -->
+<div class="rdv-page">
+  <div class="rdv-image">
+    <img src="https://static.wixstatic.com/media/800c26_689988320dd64f60bb272e395a4b8999~mv2.jpg/v1/fill/w_618,h_944,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/800c26_689988320dd64f60bb272e395a4b8999~mv2.jpg"
+         alt="Espace de soin">
+  </div>
+  <div class="rdv-form-side">
+    <p class="rdv-page-title">LA SÉRÉNITÉ À PORTÉE DE MAINS</p>
+    <h1 class="rdv-page-heading">PRENDRE RENDEZ-VOUS</h1>
+    <p class="rdv-page-desc">Pour prendre rendez-vous pour le massage de votre choix, vous pouvez remplir le formulaire ci-dessous, ou bien me contacter directement par téléphone ou par mail.</p>
+
+    <div class="contact-direct">
+      <div class="contact-direct-item">
+        <img src="https://static.wixstatic.com/media/800c26_b756957d57c14b9bb33d4363c7d04f47~mv2.png/v1/fill/w_24,h_24,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/appel.png" alt="">
+        <a href="tel:0682266161">06 . 82 . 26 . 61 . 61</a>
+      </div>
+      <div class="contact-direct-item">
+        <img src="https://static.wixstatic.com/media/800c26_8081452ba28e4b988d88bd7cf39688a4~mv2.png/v1/fill/w_34,h_34,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/email.png" alt="">
+        <a href="mailto:catherine.bepn56@gmail.com">catherine.bepn56@gmail.com</a>
+      </div>
+    </div>
+
+    <span class="form-section-label">FORMULAIRE</span>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="prenom">Prénom</label>
+          <input type="text" id="prenom" name="prenom" placeholder="Votre prénom">
+        </div>
+        <div class="form-field">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" name="nom" placeholder="Votre nom">
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" placeholder="votre@email.com">
+      </div>
+      <div class="form-field">
+        <label for="soin">Soin souhaité</label>
+        <select id="soin" name="soin">
+          <option value="">Choisissez un soin...</option>
+          <option>Massage périnatal — 60 min · 60€</option>
+          <option>Massage aux huiles chaudes (corps entier) — 60 min · 60€</option>
+          <option>Massage aux huiles chaudes (dos seul) — 30 min · 30€</option>
+          <option>Massage thaï des pieds et demi-jambes — 60 min · 60€</option>
+          <option>Atelier massage bébé (individuel) — 25€</option>
+          <option>Massage des pieds et des mains au bol kansu — 60 min · 60€</option>
+          <option>Massage thaï assis du dos — 30 min · 30€</option>
+          <option>Japan Head — 30 min · 30€</option>
+          <option>Massage sonore aux sons des bols tibétains — 60 min · 60€</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Dates et créneaux souhaités, informations complémentaires..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">ENVOYER MA DEMANDE</button>
+    </form>
+  </div>
+</div>
+
+<!-- ════ INFOS PRATIQUES ═══════════════════════════════════════════════════ -->
+<section class="infos-section">
+  <div class="infos-inner">
+    <div>
+      <h2 class="infos-heading">Infos pratiques</h2>
+      <p class="infos-brand">La Sérénité à portée de mains</p>
+    </div>
+    <div class="contact-block">
+      <div class="contact-label">CONTACT</div>
+      <p class="contact-item"><a href="tel:0682266161">06.82.26.61.61</a></p>
+      <p class="contact-item"><a href="mailto:catherine.bepn56@gmail.com">catherine.bepn56@gmail.com</a></p>
+      <div class="address-block">
+        <div class="contact-label">ADRESSE</div>
+        <p class="contact-item">2 impasse Elodie La Villette<br>village Kerlého<br>56520 GUIDEL</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════════════════════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <p>
+    <a href="mentions-legales.html">Mentions légales</a>
+    <a href="politique-confidentialite.html">Politique de confidentialité</a>
+  </p>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  alert('Merci pour votre demande de rendez-vous ! Catherine vous contactera rapidement.\n\nPour un envoi réel, utilisez : lasereniteaporteedemains.com/prendre-rendez-vous');
+}
+</script>
+</body>
+</html>
